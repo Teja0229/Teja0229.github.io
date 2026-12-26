@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://teja0229.github.io/sitemap.xml
