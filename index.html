@@ -544,37 +544,6 @@
       padding: 2.5px;
     }
 
-    /* ===== One-by-One Scroll Reveal System ===== */
-    .reveal {
-      opacity: 0;
-      transform: translate3d(0, 32px, 0) scale(0.985);
-      filter: blur(4px);
-      transition:
-        opacity 0.72s var(--ease-out-expo),
-        transform 0.78s var(--ease-spring),
-        filter 0.65s var(--ease-out-expo);
-      transition-delay: var(--reveal-delay, 0ms);
-      will-change: opacity, transform, filter;
-    }
-
-    .reveal-left {
-      transform: translate3d(-36px, 0, 0) scale(0.985);
-    }
-
-    .reveal-right {
-      transform: translate3d(36px, 0, 0) scale(0.985);
-    }
-
-    .reveal-scale {
-      transform: translate3d(0, 20px, 0) scale(0.92);
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-      filter: blur(0);
-    }
-
     /* Timeline Animated Rail */
     .timeline-rail {
       position: relative;
@@ -2271,109 +2240,9 @@
       });
     }
 
-    // ==================== ONE-BY-ONE SCROLL REVEAL ENGINE ====================
-    let revealObserver = null;
-
-    function getRevealObserver() {
-      if (revealObserver) return revealObserver;
-      revealObserver = new IntersectionObserver((entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        });
-      }, {
-        threshold: 0.12,
-        rootMargin: '0px 0px -48px 0px'
-      });
-      return revealObserver;
-    }
-
-    function applyReveal(el, variant = 'up', delayMs = 0, immediate = false) {
-      if (!el) return;
-      el.classList.add('reveal');
-      if (variant === 'left') el.classList.add('reveal-left');
-      else if (variant === 'right') el.classList.add('reveal-right');
-      else if (variant === 'scale') el.classList.add('reveal-scale');
-      el.style.setProperty('--reveal-delay', `${delayMs}ms`);
-
-      if (immediate) {
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => el.classList.add('is-visible'));
-        });
-      } else {
-        getRevealObserver().observe(el);
-      }
-    }
-
-    function initScrollReveals() {
-      // Hero staggered entrance immediately on load
-      document.querySelectorAll('[data-reveal]').forEach((el) => {
-        const variant = el.getAttribute('data-reveal') || 'up';
-        const delay = Number(el.getAttribute('data-delay') || 0);
-        applyReveal(el, variant, delay, true);
-      });
-
-      // Section Headers
-      document.querySelectorAll('main section > div > div.text-center').forEach((header) => {
-        applyReveal(header, 'up', 0);
-      });
-
-      // About section split + 4 pillars one-by-one
-      const aboutBio = document.querySelector('#about .lg\\:col-span-7');
-      if (aboutBio) applyReveal(aboutBio, 'left', 80);
-      document.querySelectorAll('#about .lg\\:col-span-5 > .glass-card').forEach((card, i) => {
-        applyReveal(card, 'scale', 120 + i * 95);
-      });
-
-      // Timeline nodes slide in one-by-one
-      document.querySelectorAll('#timeline-rail > .group').forEach((node, i) => {
-        applyReveal(node, i % 2 === 0 ? 'left' : 'right', i * 95);
-      });
-
-      // Experience card
-      document.querySelectorAll('#experience .glass-card').forEach((card, i) => {
-        applyReveal(card, 'up', 80 + i * 110);
-      });
-
-      // Education cards one-by-one
-      document.querySelectorAll('#education .grid > .glass-card').forEach((card, i) => {
-        applyReveal(card, 'up', i * 110);
-      });
-
-      // Project filter buttons
-      const filterBar = document.getElementById('project-filters');
-      if (filterBar) applyReveal(filterBar, 'up', 60);
-
-      // Achievement cards one-by-one
-      document.querySelectorAll('#achievements .grid > .glass-card').forEach((card, i) => {
-        applyReveal(card, 'scale', i * 115);
-      });
-
-      // Publications highlight card
-      const pubCard = document.querySelector('#certifications .border-l-4');
-      if (pubCard) applyReveal(pubCard, 'left', 80);
-
-      // AI highlight banner + inner tiles
-      const aiBanner = document.querySelector('#techstack .border-l-4');
-      if (aiBanner) {
-        applyReveal(aiBanner, 'up', 120);
-        aiBanner.querySelectorAll('.grid > div').forEach((tile, i) => {
-          applyReveal(tile, 'scale', 180 + i * 85);
-        });
-      }
-
-      // Contact cards one-by-one + form
-      document.querySelectorAll('#contact .lg\\:col-span-5 > *').forEach((item, i) => {
-        applyReveal(item, 'left', i * 75);
-      });
-      const contactForm = document.querySelector('#contact .lg\\:col-span-7');
-      if (contactForm) applyReveal(contactForm, 'right', 140);
-
-      // Footer
-      const footer = document.querySelector('footer');
-      if (footer) applyReveal(footer, 'up', 40);
-    }
+    // ==================== SCROLL REVEAL DISABLED (ALL CONTENT VISIBLE IMMEDIATELY) ====================
+    function applyReveal() {}
+    function initScrollReveals() {}
 
     // ==================== SCROLL PROGRESS, NAV SPY & TIMELINE RAIL ====================
     function initScrollEnhancements() {
