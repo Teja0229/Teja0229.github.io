@@ -544,6 +544,37 @@
       padding: 2.5px;
     }
 
+    /* ===== One-by-One Scroll Reveal System ===== */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 32px, 0) scale(0.985);
+      filter: blur(4px);
+      transition:
+        opacity 0.72s var(--ease-out-expo),
+        transform 0.78s var(--ease-spring),
+        filter 0.65s var(--ease-out-expo);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform, filter;
+    }
+
+    .reveal-left {
+      transform: translate3d(-36px, 0, 0) scale(0.985);
+    }
+
+    .reveal-right {
+      transform: translate3d(36px, 0, 0) scale(0.985);
+    }
+
+    .reveal-scale {
+      transform: translate3d(0, 20px, 0) scale(0.92);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+    }
+
     /* Timeline Animated Rail */
     .timeline-rail {
       position: relative;
@@ -639,9 +670,9 @@
         </span>
       </a>
 
-      <!-- Desktop Navigation Menu -->
+      <!-- Desktop Navigation Menu with Emojis -->
       <nav
-        class="hidden lg:flex items-center space-x-1 bg-dark-900/90 px-2.5 py-1.5 rounded-full border border-white/10 shadow-inner">
+        class="hidden lg:flex items-center space-x-1 xl:space-x-2 bg-dark-900/90 px-3 py-1.5 rounded-full border border-white/10 shadow-inner">
         <a href="#about"
           class="animated-underline px-3 py-1 text-xs xl:text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1">
           <span>👋</span> About
@@ -654,9 +685,17 @@
           class="animated-underline px-3 py-1 text-xs xl:text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1">
           <span>💼</span> Experience
         </a>
+        <a href="#education"
+          class="animated-underline px-3 py-1 text-xs xl:text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1">
+          <span>🎓</span> Education
+        </a>
         <a href="#projects"
           class="animated-underline px-3 py-1 text-xs xl:text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1">
           <span>🚀</span> Projects
+        </a>
+        <a href="#achievements"
+          class="animated-underline px-3 py-1 text-xs xl:text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1">
+          <span>🏆</span> Achievements
         </a>
         <a href="#certifications"
           class="animated-underline px-3 py-1 text-xs xl:text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1">
@@ -673,9 +712,9 @@
       </nav>
 
       <!-- Right Action CTAs -->
-      <div class="hidden sm:flex items-center gap-2.5">
-        <a href="resume.pdf" target="_blank" onclick="downloadResume(); return false;"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/15 transition-all hover:scale-105 active:scale-95 shadow-sm">
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="resume.pdf" target="_blank" download="Thulasi_Teja_Kuruva_Resume.pdf"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/15 transition-all hover:scale-105 active:scale-95 shadow-sm">
           <i data-lucide="file-text" class="w-3.5 h-3.5 text-cyan-400"></i>
           Resume ↗
         </a>
@@ -686,7 +725,7 @@
       </div>
 
       <!-- Mobile Hamburger Button -->
-      <button id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false"
+      <button id="mobile-menu-btn"
         class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
         <i data-lucide="menu" class="w-6 h-6"></i>
       </button>
@@ -702,6 +741,8 @@
         class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-white/10">📅 Timeline</a>
       <a href="#experience"
         class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-white/10">💼 Experience</a>
+      <a href="#education"
+        class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-white/10">🎓 Education</a>
       <a href="#projects"
         class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-white/10">🚀 Projects</a>
       <a href="#achievements"
@@ -714,7 +755,7 @@
       <a href="#contact" class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-white/10">📬
         Contact</a>
       <div class="pt-3 border-t border-white/10 flex gap-2">
-        <a href="resume.pdf" target="_blank" onclick="downloadResume(); return false;"
+        <a href="resume.pdf" target="_blank" download="Thulasi_Teja_Kuruva_Resume.pdf"
           class="w-1/2 py-2 text-center text-xs font-semibold rounded-lg bg-white/10 text-white flex items-center justify-center gap-1.5">Download
           CV ↗</a>
         <a href="#contact"
@@ -750,7 +791,7 @@
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
               </span>
-              Available for Opportunities &amp; Freelance Projects
+              Available for Opportunities & Internships
             </div>
 
             <!-- Main Headline -->
@@ -802,7 +843,7 @@
                 <i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i>
               </a>
 
-              <a href="resume.pdf" target="_blank" onclick="downloadResume(); return false;"
+              <a href="resume.pdf" target="_blank" download="Thulasi_Teja_Kuruva_Resume.pdf"
                 class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-dark-900/90 hover:bg-dark-850 text-slate-200 font-semibold text-sm border border-white/10 transition-all hover:border-cyan-500/50 hover:scale-105 hover:-translate-y-0.5 active:scale-95">
                 <i data-lucide="download" class="w-4 h-4 text-cyan-400"></i>
                 <span>Download CV</span>
@@ -847,29 +888,94 @@
 
           </div>
 
-          <!-- Right Hero Visual (Clean Framed Image) -->
+          <!-- Right Hero Visual / Avatar Card -->
           <div class="lg:col-span-5 flex justify-center" data-reveal="scale" data-delay="180">
-            <div class="relative w-72 sm:w-80 mx-auto">
+            <div class="relative w-72 sm:w-80 mx-auto animate-float-slow">
               <!-- Outer Ambient Glow -->
               <div
-                class="absolute -inset-4 bg-gradient-to-tr from-cyan-500/25 via-indigo-600/20 to-purple-600/30 rounded-[2rem] blur-2xl opacity-70 pointer-events-none">
+                class="absolute -inset-3 bg-gradient-to-tr from-cyan-500/30 via-indigo-600/25 to-purple-600/35 rounded-[2rem] blur-2xl opacity-60 pointer-events-none">
               </div>
 
-              <!-- Clean Image Frame -->
-              <div class="relative rounded-3xl p-2 bg-dark-900/60 border border-white/15 shadow-2xl overflow-hidden">
-                <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-dark-950">
-                  <img src="hero-character.webp" alt="Kuruva Thulasi Teja - Software Developer & AI Engineer"
-                    class="w-full h-full object-cover object-top"
-                    onerror="this.onerror=null;this.src='hero-character.jpg';this.addEventListener('error',function(){this.style.display='none';this.nextElementSibling.classList.remove('hidden');});">
-                  <!-- Fallback Monogram if local avatar file is absent -->
-                  <div class="hidden absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-dark-900 via-indigo-950 to-purple-950 text-center p-4">
-                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-500 flex items-center justify-center text-white font-display font-extrabold text-3xl shadow-xl mb-3">
-                      KT
+              <!-- Floating Keyword Chip: Top Left -->
+              <div
+                class="hidden sm:flex absolute -left-8 top-10 z-20 items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dark-900/95 backdrop-blur-md border border-amber-400/35 text-amber-300 text-[11px] font-mono font-semibold shadow-xl animate-float">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                <span>AWS Certified</span>
+              </div>
+
+              <!-- Floating Keyword Chip: Bottom Right -->
+              <div
+                class="hidden sm:flex absolute -right-7 bottom-28 z-20 items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dark-900/95 backdrop-blur-md border border-cyan-400/35 text-cyan-300 text-[11px] font-mono font-semibold shadow-xl animate-float"
+                style="animation-delay: -2.4s;">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>AI &amp; RAG</span>
+              </div>
+
+              <!-- Main Profile Card -->
+              <div id="hero-tilt-card"
+                class="relative glass-card tilt-card rounded-3xl p-5 border border-white/15 text-center shadow-2xl">
+
+                <!-- 3D Illustration Container with Animated Conic Ring -->
+                <div class="relative w-52 h-60 sm:w-56 sm:h-64 mx-auto rounded-2xl avatar-ring shadow-2xl group">
+                  <div class="relative w-full h-full rounded-[14px] overflow-hidden bg-dark-950">
+                    <img src="hero-character.webp" alt="Kuruva Thulasi Teja - Software Developer & AI Engineer"
+                      class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      onerror="this.onerror=null;this.src='hero-character.jpg';this.addEventListener('error',function(){this.style.display='none';this.nextElementSibling.classList.remove('hidden');});">
+                    <!-- Fallback Monogram if local avatar file is absent -->
+                    <div class="hidden absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-dark-900 via-indigo-950 to-purple-950 text-center p-4">
+                      <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-500 flex items-center justify-center text-white font-display font-extrabold text-3xl shadow-xl mb-3">
+                        KT
+                      </div>
+                      <span class="text-xs font-mono text-cyan-300">AI &amp; Full-Stack</span>
+                      <span class="text-[11px] text-slate-400 mt-1">Developer Avatar</span>
                     </div>
-                    <span class="text-xs font-mono text-cyan-300">Kuruva Thulasi Teja</span>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950/65 via-transparent to-transparent pointer-events-none"></div>
+                    <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-dark-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-cyan-300 whitespace-nowrap">
+                      Teja.dev • v2.0
+                    </span>
                   </div>
-                  <div class="absolute inset-0 bg-gradient-to-t from-dark-950/60 via-transparent to-transparent pointer-events-none"></div>
                 </div>
+
+                <!-- Profile Details -->
+                <div class="mt-4 text-center">
+                  <h3 class="text-lg font-bold text-white flex items-center justify-center gap-2 font-display">
+                    <span>Kuruva Thulasi Teja</span>
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"
+                      title="Available for opportunities"></span>
+                  </h3>
+                  <p class="text-xs font-mono text-cyan-400 mt-0.5">Software Developer &amp; AI Engineer</p>
+                  <p class="text-[11px] text-slate-400 mt-1 flex items-center justify-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3 h-3 text-cyan-400"></i>
+                    Bengaluru, Karnataka, India
+                  </p>
+                </div>
+
+                <!-- Stat Pills Grid with Animated Counters -->
+                <div class="grid grid-cols-2 gap-2.5 mt-4 pt-3.5 border-t border-white/10 text-center">
+                  <div class="p-2.5 rounded-xl bg-dark-950/75 border border-white/5 hover:border-cyan-500/30 transition-colors">
+                    <span class="block text-sm font-bold text-cyan-400 font-mono">
+                      <span data-counter="7.2" data-decimals="1">7.2</span>/10
+                    </span>
+                    <span class="text-[10px] text-slate-400 font-medium">B.Tech CGPA</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-dark-950/75 border border-white/5 hover:border-amber-500/30 transition-colors">
+                    <span class="block text-sm font-bold text-amber-400 font-mono">
+                      #<span data-counter="936" data-decimals="0">936</span>
+                    </span>
+                    <span class="text-[10px] text-slate-400 font-medium">Top 0.3% Naukri</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-dark-950/75 border border-white/5 hover:border-indigo-500/30 transition-colors">
+                    <span class="block text-sm font-bold text-indigo-400 font-mono">
+                      <span data-counter="13" data-decimals="0">13</span>+
+                    </span>
+                    <span class="text-[10px] text-slate-400 font-medium">Projects Built</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-dark-950/75 border border-white/5 hover:border-emerald-500/30 transition-colors">
+                    <span class="block text-sm font-bold text-emerald-400 font-mono">AWS</span>
+                    <span class="text-[10px] text-slate-400 font-medium">Certified Cloud</span>
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>
@@ -983,22 +1089,23 @@
               Building High-Impact Digital Experiences
             </h3>
 
-            <p class="text-slate-300 leading-relaxed text-sm sm:text-base font-sans">
-              I am a Computer Science Engineering graduate specializing in <strong class="text-cyan-400">Cyber
+            <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+              I am a driven Computer Science Engineering graduate specializing in <strong class="text-cyan-400">Cyber
                 Security</strong> from <strong class="text-white">Rajeev Gandhi Memorial College of Engineering and
                 Technology (RGMCET), Nandyal</strong> (2022 – 2026, CGPA: 7.2/10).
             </p>
 
-            <p class="text-slate-300 leading-relaxed text-sm sm:text-base font-sans">
+            <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
               During my internship as an <strong class="text-white">AI Intern at NR Innovium Technologies</strong> in
-              Bengaluru, I engineered the CompanyLens data platform using Python, Selenium, BeautifulSoup, Node.js, and
-              Supabase PostgreSQL.
+              Bengaluru, I engineered the <em>CompanyLens</em> enterprise data collection platform using Python,
+              Selenium, BeautifulSoup, Node.js, and Supabase PostgreSQL.
             </p>
 
-            <p class="text-slate-300 leading-relaxed text-sm sm:text-base font-sans">
-              I focus on building reliable full-stack applications, backend APIs, and practical AI systems. I am an
-              <strong class="text-amber-400">AWS Certified Cloud Practitioner</strong> and published author of
-              "SecureVision" in IJERT.
+            <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+              My technical work spans modern full-stack architectures (React, Node.js, Express, MongoDB), asynchronous
+              APIs (FastAPI), and Generative AI systems (RAG, FAISS, Ollama, Hugging Face Transformers). I am also an
+              <strong class="text-amber-400">AWS Certified Cloud Practitioner</strong> and published author of <em
+                class="text-indigo-300">"SecureVision"</em> in IJERT.
             </p>
 
             <!-- Quick Details List -->
@@ -1009,7 +1116,7 @@
               </div>
               <div class="flex items-center gap-2 text-slate-300">
                 <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-                <span class="text-slate-400">Location:</span> Bengaluru, Karnataka
+                <span class="text-slate-400">Location:</span> Bengaluru / Andhra Pradesh
               </div>
               <div class="flex items-center gap-2 text-slate-300">
                 <span class="w-2 h-2 rounded-full bg-purple-400"></span>
@@ -1052,11 +1159,11 @@
             <div class="glass-card rounded-2xl p-6 transition-all hover:-translate-y-1">
               <div
                 class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-4">
-                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                <i data-lucide="users" class="w-6 h-6"></i>
               </div>
-              <h4 class="text-base font-bold text-white mb-2">B.Tech CSE</h4>
+              <h4 class="text-base font-bold text-white mb-2">Team Player</h4>
               <p class="text-xs text-slate-400 leading-relaxed">
-                Computer Science &amp; Engineering (Cyber Security) graduate with strong CS fundamentals and security mindset.
+                Communicative, collaborative, and thrives in cross-functional agile development environments.
               </p>
             </div>
 
@@ -1115,7 +1222,26 @@
             </div>
           </div>
 
-          <!-- Node 2: 2022 -->
+          <!-- Node 2: 2024 - 2025 -->
+          <div class="relative group">
+            <div
+              class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-dark-950 border-4 border-indigo-500 shadow-md shadow-indigo-500/50 group-hover:scale-125 transition-transform">
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 transition-all">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-400 text-xs font-bold font-mono">2024 –
+                  2025</span>
+                <span class="text-xs text-slate-400 font-medium">Research & Projects</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">Published Deepfake Research & Built Full-Stack Platforms</h3>
+              <p class="text-xs text-slate-400 mt-1">Authored and published "SecureVision: Real-Time Multimodal Cyber
+                Deepfake Identification System" in IJERT. Engineered full-stack applications including Halycon and
+                CompanyLens.</p>
+            </div>
+          </div>
+
+          <!-- Node 3: 2022 -->
           <div class="relative group">
             <div
               class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-dark-950 border-4 border-purple-500 shadow-md shadow-purple-500/50 group-hover:scale-125 transition-transform">
@@ -1264,6 +1390,102 @@
       </div>
     </section>
 
+    <!-- ==================== ACADEMIC BACKGROUND SECTION ==================== -->
+    <section id="education" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5 section-tint">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <div
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-semibold tracking-wider uppercase">
+            <span>🎓</span> My Education
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight">Academic Background
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            My educational journey that has shaped my technical foundation and computer engineering skills.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+
+          <div
+            class="glass-card rounded-3xl p-6 flex flex-col justify-between transition-all hover:-translate-y-1 hover:border-cyan-500/40">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+                  <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-mono font-semibold">2022
+                  – 2026</span>
+              </div>
+
+              <h3 class="text-lg font-bold text-white mb-1">B.Tech in CSE (Cyber Security)</h3>
+              <p class="text-sm font-semibold text-slate-300">RGMCET, Nandyal</p>
+              <p class="text-xs text-slate-400 mt-2">Specializing in Cyber Security, Network Defense, Cryptography, and
+                Advanced Software Systems.</p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs text-slate-400">Cumulative Score:</span>
+              <span class="text-sm font-bold text-cyan-400">7.2 / 10 CGPA</span>
+            </div>
+          </div>
+
+          <div
+            class="glass-card rounded-3xl p-6 flex flex-col justify-between transition-all hover:-translate-y-1 hover:border-indigo-500/40">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+                  <i data-lucide="book-open" class="w-6 h-6"></i>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-mono font-semibold">2020
+                  – 2022</span>
+              </div>
+
+              <h3 class="text-lg font-bold text-white mb-1">Intermediate (10+2) MPC</h3>
+              <p class="text-sm font-semibold text-slate-300">C.V. Raman Junior College</p>
+              <p class="text-xs text-slate-400 mt-2">Majored in Mathematics, Physics, and Chemistry in Yemmiganur,
+                Andhra Pradesh.</p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs text-slate-400">Score:</span>
+              <span class="text-sm font-bold text-indigo-400">7.14 / 10 CGPA</span>
+            </div>
+          </div>
+
+          <div
+            class="glass-card rounded-3xl p-6 flex flex-col justify-between transition-all hover:-translate-y-1 hover:border-purple-500/40">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                  <i data-lucide="award" class="w-6 h-6"></i>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-mono font-semibold">2020</span>
+              </div>
+
+              <h3 class="text-lg font-bold text-white mb-1">High School (SSC)</h3>
+              <p class="text-sm font-semibold text-slate-300">Z.P High School</p>
+              <p class="text-xs text-slate-400 mt-2">Completed high school board examinations in Yerrakota, Andhra
+                Pradesh.</p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs text-slate-400">Percentage:</span>
+              <span class="text-sm font-bold text-purple-400">75%</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
     <!-- ==================== PROJECTS SECTION (My Work) ==================== -->
     <section id="projects" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5">
       <div class="max-w-7xl mx-auto">
@@ -1283,13 +1505,13 @@
         <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" id="project-filters">
           <button onclick="filterProjects('all', this)" data-filter="all"
             class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-dark-900/90 text-slate-300 border border-white/10 transition-all hover:border-cyan-400/50">All
-            Projects (11)</button>
+            Projects (13)</button>
           <button onclick="filterProjects('ai', this)" data-filter="ai"
             class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-dark-900/90 text-slate-300 hover:text-white border border-white/10 transition-all hover:border-cyan-400/50">AI
-            &amp; Gen AI (4)</button>
+            &amp; Gen AI (5)</button>
           <button onclick="filterProjects('fullstack', this)" data-filter="fullstack"
             class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-dark-900/90 text-slate-300 hover:text-white border border-white/10 transition-all hover:border-cyan-400/50">Full
-            Stack &amp; APIs (4)</button>
+            Stack &amp; APIs (5)</button>
           <button onclick="filterProjects('data', this)" data-filter="data"
             class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-dark-900/90 text-slate-300 hover:text-white border border-white/10 transition-all hover:border-cyan-400/50">Data
             &amp; BI (1)</button>
@@ -1507,6 +1729,61 @@
           <!-- Injected via JavaScript (Programming Languages at bottom) -->
         </div>
 
+        <!-- Build AI-Powered Websites & Modern AI Tools Highlight -->
+        <div
+          class="glass-card rounded-3xl p-8 max-w-6xl mx-auto mt-12 border-l-4 border-cyan-400 bg-gradient-to-r from-cyan-500/10 via-dark-850 to-transparent">
+          <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-[11px] font-bold uppercase tracking-wider">AI
+                  Engineering</span>
+                <span class="text-xs text-slate-400">Intelligent Systems & Modern AI Tools</span>
+              </div>
+              <h3 class="text-2xl font-bold text-white">Build AI-Powered Websites & Modern AI Tools</h3>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
+                I build intelligent, modern web applications, agentic platforms, and automated developer workflows
+                leveraging cutting-edge AI models, autonomous agents, and AI developer tools.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-3">
+                <div class="p-3.5 rounded-xl bg-dark-900/80 border border-white/5">
+                  <span class="block text-xs font-bold text-cyan-400 flex items-center gap-1.5"><i data-lucide="globe"
+                      class="w-3.5 h-3.5"></i> AI-Powered Websites</span>
+                  <span class="text-[11px] text-slate-400 mt-1 block">Intelligent web apps with integrated RAG
+                    pipelines, smart vector search, Ollama LLMs & interactive chat assistants.</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-dark-900/80 border border-white/5">
+                  <span class="block text-xs font-bold text-indigo-400 flex items-center gap-1.5"><i data-lucide="bot"
+                      class="w-3.5 h-3.5"></i> Google Antigravity & Agents</span>
+                  <span class="text-[11px] text-slate-400 mt-1 block">Autonomous coding agents, multi-agent workflows,
+                    subagent coordination, and automated repository tasks.</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-dark-900/80 border border-white/5">
+                  <span class="block text-xs font-bold text-purple-400 flex items-center gap-1.5"><i
+                      data-lucide="sparkles" class="w-3.5 h-3.5"></i> Claude & Codex</span>
+                  <span class="text-[11px] text-slate-400 mt-1 block">Deep reasoning, architectural code generation,
+                    automated refactoring, and logic testing with Anthropic Claude & Codex.</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-dark-900/80 border border-white/5">
+                  <span class="block text-xs font-bold text-emerald-400 flex items-center gap-1.5"><i
+                      data-lucide="terminal" class="w-3.5 h-3.5"></i> Cursor, Copilot & Ollama</span>
+                  <span class="text-[11px] text-slate-400 mt-1 block">High-velocity AI software development with Cursor
+                    AI, GitHub Copilot, ChatGPT (GPT-4o), and local Ollama models.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-shrink-0 mt-4 lg:mt-0">
+              <a href="#contact"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-xs shadow-lg shadow-cyan-500/20 transition-all hover:scale-105 active:scale-95">
+                <span>Connect With Me</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -1592,7 +1869,7 @@
               </div>
               <div>
                 <span class="text-xs text-slate-400 block">Location</span>
-                <span class="text-sm font-semibold text-white block">Bengaluru, Karnataka, India</span>
+                <span class="text-sm font-semibold text-white block">Bengaluru, Karnataka / Andhra Pradesh, India</span>
               </div>
             </div>
 
@@ -1631,19 +1908,11 @@
                   class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"></textarea>
               </div>
 
-              <div class="flex flex-col sm:flex-row gap-3">
-                <button type="submit"
-                  class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white font-semibold text-sm shadow-lg shadow-purple-500/20 transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2">
-                  <i data-lucide="send" class="w-4 h-4"></i>
-                  <span>Open in Gmail</span>
-                </button>
-                <button type="button" onclick="handleContactMailto()"
-                  class="py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-semibold text-sm border border-white/15 transition-all flex items-center justify-center gap-2">
-                  <i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i>
-                  <span>Email App</span>
-                </button>
-              </div>
-              <p id="contact-status" class="hidden text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-4 py-2.5"></p>
+              <button type="submit"
+                class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white font-semibold text-sm shadow-lg shadow-purple-500/20 transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Send Message</span>
+              </button>
             </form>
           </div>
 
@@ -1691,6 +1960,22 @@
       projects: [
         {
           id: "01",
+          title: "Local AI-Powered PDF QA Assistant",
+          category: "ai",
+          desc: "Local RAG assistant retrieving relevant passages from uploaded PDFs using Sentence Transformers and FAISS, generating context-based answers via Ollama.",
+          bullets: [
+            "Retrieves relevant passages from uploaded PDFs using Sentence Transformers and FAISS vector indexing.",
+            "Uses an Ollama-hosted local LLM to generate grounded, context-based answers without cloud dependencies.",
+            "FastAPI document processing and question-answering endpoints."
+          ],
+          tags: ["Python", "RAG", "FAISS", "Ollama", "FastAPI", "Sentence Transformers"],
+          github: "https://github.com/Teja0229",
+          demo: "",
+          img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80",
+          badge: "Gen AI & RAG"
+        },
+        {
+          id: "02",
           title: "HALYCON – Vacation Rental Platform",
           category: "fullstack",
           desc: "Responsive full-stack vacation rental platform deployed on Render with Express routes, Mongoose data models, Joi input validation, and OpenStreetMap maps.",
@@ -1705,7 +1990,7 @@
           badge: "Featured Full Stack"
         },
         {
-          id: "02",
+          id: "03",
           title: "CompanyLens – Company Data Platform",
           category: "fullstack",
           desc: "Automated corporate intelligence platform featuring automated Selenium collection of 300+ records, duplicate handling, and Supabase PostgreSQL persistence.",
@@ -1721,7 +2006,7 @@
           badge: "Internship Project"
         },
         {
-          id: "03",
+          id: "04",
           title: "AI Text Summarizer",
           category: "ai",
           desc: "AI-powered text summarization engine built on pretrained T5 Transformers to generate clear, concise summaries for long articles and papers.",
@@ -1736,7 +2021,7 @@
           badge: "AI / NLP"
         },
         {
-          id: "04",
+          id: "05",
           title: "Vehicle Damage Detection",
           category: "ai",
           desc: "Computer vision deep learning classifier for six vehicle damage types using ResNet50 transfer learning trained on ~3,000 augmented images.",
@@ -1752,7 +2037,7 @@
           badge: "Computer Vision"
         },
         {
-          id: "05",
+          id: "06",
           title: "AI Poultry Disease Detection",
           category: "ai",
           desc: "AI-based poultry health diagnostic system classifying chicken images into healthy vs diseased states, identifying specific diseases to help farmers take prompt remedial action.",
@@ -1768,7 +2053,23 @@
           badge: "AI Image Classification"
         },
         {
-          id: "06",
+          id: "07",
+          title: "Employee Attendance & Analytics API",
+          category: "fullstack",
+          desc: "High-performance FastAPI and MongoDB backend service for automated employee punch-in / punch-out tracking, shift adjustments, and workforce analytics.",
+          bullets: [
+            "Architected asynchronous FastAPI endpoints for employee attendance check-ins, check-outs, and shift logging.",
+            "Integrated MongoDB aggregation pipelines for deep monthly attendance analytics and overtime calculation.",
+            "Includes containerized Docker deployment and comprehensive Swagger API documentation."
+          ],
+          tags: ["Python", "FastAPI", "MongoDB", "REST APIs", "Docker", "Pydantic"],
+          github: "https://github.com/Teja0229/attendance-api",
+          demo: "",
+          img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80",
+          badge: "FastAPI Backend"
+        },
+        {
+          id: "08",
           title: "Hospital-Connect Platform",
           category: "fullstack",
           desc: "Full-stack healthcare coordination and hospital locator platform designed to match patients with available medical facilities and specialty services.",
@@ -1784,7 +2085,7 @@
           badge: "Healthcare Web App"
         },
         {
-          id: "07",
+          id: "09",
           title: "Data Professional Survey Analysis",
           category: "data",
           desc: "Interactive business intelligence dashboard built to analyze compensation trends, job satisfaction levels, and demographics across data industry roles.",
@@ -1799,7 +2100,7 @@
           badge: "Power BI & DAX"
         },
         {
-          id: "08",
+          id: "10",
           title: "SecureVision: Deepfake Detection",
           category: "ai",
           desc: "Real-time multimodal cyber deepfake identification system using deep neural networks to detect altered media and cyber threat vectors (Published in IJERT).",
@@ -1814,7 +2115,7 @@
           badge: "Published Research"
         },
         {
-          id: "09",
+          id: "11",
           title: "Weather Report Application",
           category: "web",
           desc: "Responsive web application providing live local temperature, humidity, wind velocity, and condition forecasts via asynchronous weather APIs.",
@@ -1829,7 +2130,7 @@
           badge: "Web Utility"
         },
         {
-          id: "10",
+          id: "12",
           title: "Simon Says Memory Game",
           category: "web",
           desc: "Classic color-sequence memory game implemented with interactive Web Audio API audio synthesis, keyboard and touch support, and high-score tracking.",
@@ -1844,7 +2145,7 @@
           badge: "Interactive Game"
         },
         {
-          id: "11",
+          id: "13",
           title: "To-Do List Web App",
           category: "fullstack",
           desc: "Task tracking and productivity system with an Express.js REST API backend, relational MySQL database persistence, and a clean Bootstrap frontend.",
@@ -1875,10 +2176,28 @@
           img: "https://upload.wikimedia.org/wikipedia/commons/5/56/Deloitte.svg"
         },
         {
+          name: "Advanced Ethical Hacking Workshop",
+          issuer: "Savory Minds",
+          category: "Cyber Security",
+          img: "https://cdn-icons-png.flaticon.com/512/2092/2092663.png"
+        },
+        {
+          name: "ChatGPT and AI Tools Workshop",
+          issuer: "be10X AI Masterclass",
+          category: "AI & Prompt Eng.",
+          img: "https://cdn-icons-png.flaticon.com/512/12222/12222560.png"
+        },
+        {
           name: "Python (Basic) Certification",
           issuer: "HackerRank Verified",
           category: "Programming",
           img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+        },
+        {
+          name: "Java (Basic) Certification",
+          issuer: "HackerRank Verified",
+          category: "Programming",
+          img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
         }
       ],
 
@@ -1954,6 +2273,7 @@
             { name: "AWS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" },
             { name: "Git", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
             { name: "GitHub", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
+            { name: "Docker", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
             { name: "Render", logo: "" },
             { name: "Selenium", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/selenium/selenium-original.svg" },
             { name: "BeautifulSoup", logo: "" },
@@ -2240,9 +2560,109 @@
       });
     }
 
-    // ==================== SCROLL REVEAL DISABLED (ALL CONTENT VISIBLE IMMEDIATELY) ====================
-    function applyReveal() {}
-    function initScrollReveals() {}
+    // ==================== ONE-BY-ONE SCROLL REVEAL ENGINE ====================
+    let revealObserver = null;
+
+    function getRevealObserver() {
+      if (revealObserver) return revealObserver;
+      revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -48px 0px'
+      });
+      return revealObserver;
+    }
+
+    function applyReveal(el, variant = 'up', delayMs = 0, immediate = false) {
+      if (!el) return;
+      el.classList.add('reveal');
+      if (variant === 'left') el.classList.add('reveal-left');
+      else if (variant === 'right') el.classList.add('reveal-right');
+      else if (variant === 'scale') el.classList.add('reveal-scale');
+      el.style.setProperty('--reveal-delay', `${delayMs}ms`);
+
+      if (immediate) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => el.classList.add('is-visible'));
+        });
+      } else {
+        getRevealObserver().observe(el);
+      }
+    }
+
+    function initScrollReveals() {
+      // Hero staggered entrance immediately on load
+      document.querySelectorAll('[data-reveal]').forEach((el) => {
+        const variant = el.getAttribute('data-reveal') || 'up';
+        const delay = Number(el.getAttribute('data-delay') || 0);
+        applyReveal(el, variant, delay, true);
+      });
+
+      // Section Headers
+      document.querySelectorAll('main section > div > div.text-center').forEach((header) => {
+        applyReveal(header, 'up', 0);
+      });
+
+      // About section split + 4 pillars one-by-one
+      const aboutBio = document.querySelector('#about .lg\\:col-span-7');
+      if (aboutBio) applyReveal(aboutBio, 'left', 80);
+      document.querySelectorAll('#about .lg\\:col-span-5 > .glass-card').forEach((card, i) => {
+        applyReveal(card, 'scale', 120 + i * 95);
+      });
+
+      // Timeline nodes slide in one-by-one
+      document.querySelectorAll('#timeline-rail > .group').forEach((node, i) => {
+        applyReveal(node, i % 2 === 0 ? 'left' : 'right', i * 95);
+      });
+
+      // Experience card
+      document.querySelectorAll('#experience .glass-card').forEach((card, i) => {
+        applyReveal(card, 'up', 80 + i * 110);
+      });
+
+      // Education cards one-by-one
+      document.querySelectorAll('#education .grid > .glass-card').forEach((card, i) => {
+        applyReveal(card, 'up', i * 110);
+      });
+
+      // Project filter buttons
+      const filterBar = document.getElementById('project-filters');
+      if (filterBar) applyReveal(filterBar, 'up', 60);
+
+      // Achievement cards one-by-one
+      document.querySelectorAll('#achievements .grid > .glass-card').forEach((card, i) => {
+        applyReveal(card, 'scale', i * 115);
+      });
+
+      // Publications highlight card
+      const pubCard = document.querySelector('#certifications .border-l-4');
+      if (pubCard) applyReveal(pubCard, 'left', 80);
+
+      // AI highlight banner + inner tiles
+      const aiBanner = document.querySelector('#techstack .border-l-4');
+      if (aiBanner) {
+        applyReveal(aiBanner, 'up', 120);
+        aiBanner.querySelectorAll('.grid > div').forEach((tile, i) => {
+          applyReveal(tile, 'scale', 180 + i * 85);
+        });
+      }
+
+      // Contact cards one-by-one + form
+      document.querySelectorAll('#contact .lg\\:col-span-5 > *').forEach((item, i) => {
+        applyReveal(item, 'left', i * 75);
+      });
+      const contactForm = document.querySelector('#contact .lg\\:col-span-7');
+      if (contactForm) applyReveal(contactForm, 'right', 140);
+
+      // Footer
+      const footer = document.querySelector('footer');
+      if (footer) applyReveal(footer, 'up', 40);
+    }
 
     // ==================== SCROLL PROGRESS, NAV SPY & TIMELINE RAIL ====================
     function initScrollEnhancements() {
@@ -2542,15 +2962,12 @@
           </div>
 
           <div class="flex flex-wrap gap-2">
-            ${s.items.map(i => {
-              const needsInvert = i.logo && /github|express|flask/.test(i.logo);
-              return `
+            ${s.items.map(i => `
               <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-dark-950/75 border border-white/10 text-xs text-slate-200 hover:text-white hover:border-cyan-400/40 hover:bg-dark-850 hover:-translate-y-0.5 transition-all font-medium">
-                ${i.logo ? `<img src="${i.logo}" alt="${i.name}" loading="lazy" class="w-4 h-4 object-contain${needsInvert ? ' filter invert brightness-200' : ''}">` : ''}
+                ${i.logo ? `<img src="${i.logo}" alt="${i.name}" loading="lazy" class="w-4 h-4 object-contain">` : ''}
                 <span>${i.name || i}</span>
               </div>
-            `;
-            }).join('')}
+            `).join('')}
           </div>
         </div>
       `).join('');
@@ -2605,37 +3022,18 @@
       window.open("resume.pdf", "_blank", "noopener");
     }
 
-    // Contact Form Handlers (Gmail Web + Mailto fallback)
-    function buildContactPayload() {
-      const name = document.getElementById("contact-name").value.trim();
-      const email = document.getElementById("contact-email").value.trim();
-      const subject = document.getElementById("contact-subject").value.trim();
-      const message = document.getElementById("contact-message").value.trim();
-      const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
-      return { subject, body };
-    }
-
-    function showContactStatus(msg) {
-      const el = document.getElementById("contact-status");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove("hidden");
-    }
-
+    // Contact Form Mailto Handler
     function handleContactSubmit(e) {
       e.preventDefault();
-      const { subject, body } = buildContactPayload();
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=kthulasiteja%40gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.open(gmailUrl, "_blank", "noopener,noreferrer");
-      showContactStatus("Gmail compose opened in a new tab. You can also email kthulasiteja@gmail.com directly.");
-    }
+      const name = document.getElementById("contact-name").value;
+      const email = document.getElementById("contact-email").value;
+      const subject = document.getElementById("contact-subject").value;
+      const message = document.getElementById("contact-message").value;
 
-    function handleContactMailto() {
-      const form = document.querySelector("#contact form");
-      if (form && !form.reportValidity()) return;
-      const { subject, body } = buildContactPayload();
-      window.location.href = `mailto:kthulasiteja@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      showContactStatus("Opening your default email app for kthulasiteja@gmail.com.");
+      const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+      const mailtoUrl = `mailto:kthulasiteja@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      window.location.href = mailtoUrl;
     }
   </script>
 </body>
