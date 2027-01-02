@@ -410,7 +410,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-container"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-container"></div>
       </div>
     </section>
 
@@ -710,11 +710,8 @@
           items: [
             { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
             { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
-            { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-            { name: "SQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
             { name: "C", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" },
-            { name: "Data Structures & Algorithms", logo: "" },
-            { name: "OOP & Collections", logo: "" }
+            { name: "SQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" }
           ]
         },
         {
@@ -740,7 +737,6 @@
                 { name: "HTML5", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
                 { name: "CSS3", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
                 { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-                { name: "React.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
                 { name: "Bootstrap", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
                 { name: "Tailwind CSS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" }
               ]
@@ -821,19 +817,19 @@
       container.innerHTML = items.map(p => `
         <article class="square-card flex flex-col justify-between">
           <div>
-            <div class="h-44 w-full overflow-hidden bg-[#0a0f1c] border-b border-white/10 relative">
+            <div class="h-36 w-full overflow-hidden bg-[#0a0f1c] border-b border-white/10 relative">
               <img src="${p.img}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover">
-              <span class="absolute top-3 right-3 px-2.5 py-0.5 bg-[#0a0f1c]/90 border border-blue-400/30 text-blue-300 text-[10px] font-mono">${p.badge}</span>
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 bg-[#0a0f1c]/90 border border-blue-400/30 text-blue-300 text-[10px] font-mono">${p.badge}</span>
             </div>
-            <div class="p-5">
-              <h3 class="text-base font-bold text-white mb-2">${p.title}</h3>
-              <p class="text-xs text-slate-400 leading-relaxed mb-4">${p.desc}</p>
+            <div class="p-4">
+              <h3 class="text-sm font-bold text-white mb-1.5">${p.title}</h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-3">${p.desc}</p>
               <div class="flex flex-wrap gap-1.5">
                 ${p.tags.map(t => `<span class="px-2 py-0.5 bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300">${t}</span>`).join('')}
               </div>
             </div>
           </div>
-          <div class="px-5 py-3.5 border-t border-white/10 flex items-center justify-between text-xs">
+          <div class="px-4 py-3 border-t border-white/10 flex items-center justify-between text-xs">
             <a href="${p.github}" target="_blank" rel="noopener" class="text-slate-300 hover:text-white font-medium">Source Code ↗</a>
             ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 font-semibold">Live Demo ↗</a>` : '<span class="text-slate-500 font-mono">Repository</span>'}
           </div>
