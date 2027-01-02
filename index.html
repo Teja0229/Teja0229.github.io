@@ -868,10 +868,10 @@
       return items.map(i => {
         const invert = i.logo && /github|express|flask/.test(i.logo);
         return `
-          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0a0f1c] border border-white/10 text-xs text-slate-200">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0a0f1c] border border-white/10 text-xs sm:text-sm text-slate-200 hover:border-blue-400/50 transition-colors">
             ${i.logo ? `<img src="${i.logo}" alt="${i.name}" loading="lazy" class="w-3.5 h-3.5 object-contain${invert ? ' filter invert brightness-200' : ''}">` : ''}
             <span>${i.name}</span>
-          </div>
+          </span>
         `;
       }).join('');
     }
@@ -881,15 +881,17 @@
       if (!container) return;
       container.innerHTML = PORTFOLIO_DATA.skills.map(s => `
         <div class="panel-card p-6">
-          <div class="flex items-center gap-2.5 mb-4">
-            <i data-lucide="${s.icon}" class="w-5 h-5 text-blue-400"></i>
-            <h3 class="text-base font-bold text-white">${s.category}</h3>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-blue-500/15 border border-blue-500/30 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="${s.icon}" class="w-5 h-5 text-blue-400"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">${s.category}</h3>
           </div>
           ${s.summary ? `<p class="text-sm text-slate-300 leading-relaxed">${s.summary}</p>` : ''}
           ${s.items ? `<div class="flex flex-wrap gap-2">${renderSkillPills(s.items)}</div>` : ''}
           ${s.groups ? `<div class="space-y-3.5">${s.groups.map(g => `
             <div>
-              <p class="text-xs font-mono text-blue-300 mb-1.5">${g.label}:</p>
+              <p class="text-xs font-medium text-blue-300 mb-2">${g.label}:</p>
               <div class="flex flex-wrap gap-2">${renderSkillPills(g.items)}</div>
             </div>
           `).join('')}</div>` : ''}
